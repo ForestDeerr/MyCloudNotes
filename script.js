@@ -9,6 +9,8 @@ import {
   serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-database.js";
 
+import { createMessageContent } from "./src/createMessageContent.js";
+
 // Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyBZ9Junu3rNOs1KxFUJiCgJcEriyPKxla8",
@@ -78,7 +80,8 @@ function renderMessages(messages) {
 
     const textElement = document.createElement("div");
     textElement.classList.add("message-text");
-    textElement.textContent = message.text;
+    // textElement.textContent = message.text;
+    textElement.append(createMessageContent(message.text));
 
     const footer = document.createElement("div");
     footer.classList.add("message-footer");
