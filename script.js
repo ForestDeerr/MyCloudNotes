@@ -80,7 +80,6 @@ function renderMessages(messages) {
 
     const textElement = document.createElement("div");
     textElement.classList.add("message-text");
-    // textElement.textContent = message.text;
     textElement.append(createMessageContent(message.text));
 
     const footer = document.createElement("div");
@@ -92,6 +91,28 @@ function renderMessages(messages) {
       ? new Date(message.createdAt).toLocaleString("ru-RU")
       : "Отправляется...";
 
+    const actions = document.createElement("div");
+    actions.classList.add("message-actions");
+
+    const copyButton = document.createElement("button");
+    copyButton.classList.add("copy-button");
+    copyButton.textContent = "Копировать";
+
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(message.text);
+
+        copyButton.textContent = "Скопировано";
+
+        setTimeout(() => {
+          copyButton.textContent = "Копировать";
+        }, 1500);
+      } catch (error) {
+        console.error("Ошибка копирования:", error);
+        alert("Не удалось скопировать сообщение");
+      }
+    });
+
     const deleteButton = document.createElement("button");
     deleteButton.classList.add("delete-button");
     deleteButton.textContent = "Удалить";
@@ -100,7 +121,8 @@ function renderMessages(messages) {
       deleteMessage(message.id);
     });
 
-    footer.append(dateElement, deleteButton);
+    actions.append(copyButton, deleteButton);
+    footer.append(dateElement, actions);
     messageElement.append(textElement, footer);
     messagesList.append(messageElement);
   });
