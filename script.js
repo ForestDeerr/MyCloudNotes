@@ -36,6 +36,14 @@ const messageForm = document.querySelector("#message-form");
 const messageInput = document.querySelector("#message-input");
 const messagesList = document.querySelector("#messages-list");
 
+// Send message on Enter, new line on Shift + Enter
+messageInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    messageForm.requestSubmit();
+  }
+});
+
 // Add message
 messageForm.addEventListener("submit", async (event) => {
   event.preventDefault();
