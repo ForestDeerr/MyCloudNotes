@@ -107,11 +107,11 @@ button:hover {
 }
 
 .edit-button {
-  background-color: #d97706;
+  background-color: #69d100;
 }
 
 .edit-button:hover {
-  background-color: #b45309;
+  background-color: #59b300;
 }
 
 @media (max-width: 500px) {
