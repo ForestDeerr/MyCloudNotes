@@ -84,7 +84,8 @@ button:hover {
 }
 
 .copy-button,
-.delete-button {
+.delete-button,
+.edit-button {
   padding: 5px 10px;
   font-size: 12px;
 }
@@ -103,6 +104,14 @@ button:hover {
 
 .delete-button:hover {
   background-color: #b91c1c;
+}
+
+.edit-button {
+  background-color: #d97706;
+}
+
+.edit-button:hover {
+  background-color: #b45309;
 }
 
 @media (max-width: 500px) {
