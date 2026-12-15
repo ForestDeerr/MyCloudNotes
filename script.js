@@ -4,10 +4,11 @@ import {
   getDatabase,
   ref,
   push,
-  remove,
   onValue,
   serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-database.js";
+
+import { renderMessages } from "./src/renderMessages.js";
 
 // Firebase configuration
 const firebaseConfig = {
@@ -35,6 +36,14 @@ const messageForm = document.querySelector("#message-form");
 const messageInput = document.querySelector("#message-input");
 const messagesList = document.querySelector("#messages-list");
 
+// Send message on Enter, new line on Shift + Enter
+messageInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    messageForm.requestSubmit();
+  }
+});
+
 // Add message
 messageForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -58,51 +67,6 @@ messageForm.addEventListener("submit", async (event) => {
   }
 });
 
-// Delete message
-async function deleteMessage(id) {
-  try {
-    await remove(ref(db, `messages/${id}`));
-  } catch (error) {
-    console.error("Error deleting message:", error);
-    alert("Не удалось удалить сообщение");
-  }
-}
-
-// Render messages
-function renderMessages(messages) {
-  messagesList.replaceChildren();
-
-  messages.forEach((message) => {
-    const messageElement = document.createElement("article");
-    messageElement.classList.add("message");
-
-    const textElement = document.createElement("div");
-    textElement.classList.add("message-text");
-    textElement.textContent = message.text;
-
-    const footer = document.createElement("div");
-    footer.classList.add("message-footer");
-
-    const dateElement = document.createElement("span");
-
-    dateElement.textContent = message.createdAt
-      ? new Date(message.createdAt).toLocaleString("ru-RU")
-      : "Отправляется...";
-
-    const deleteButton = document.createElement("button");
-    deleteButton.classList.add("delete-button");
-    deleteButton.textContent = "Удалить";
-
-    deleteButton.addEventListener("click", () => {
-      deleteMessage(message.id);
-    });
-
-    footer.append(dateElement, deleteButton);
-    messageElement.append(textElement, footer);
-    messagesList.append(messageElement);
-  });
-}
-
 // Listen for messages updates
 onValue(
   messagesRef,
@@ -118,7 +82,7 @@ onValue(
 
     messages.sort((a, b) => b.createdAt - a.createdAt);
 
-    renderMessages(messages);
+    renderMessages(db, messages);
   },
   (error) => {
     console.error("Error loading messages:", error);

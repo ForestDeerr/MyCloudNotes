@@ -78,14 +78,40 @@ button:hover {
   font-size: 12px;
 }
 
-.delete-button {
+.message-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.copy-button,
+.delete-button,
+.edit-button {
   padding: 5px 10px;
-  background-color: #dc2626;
   font-size: 12px;
+}
+
+.copy-button {
+  background-color: #2563eb;
+}
+
+.copy-button:hover {
+  background-color: #1d4ed8;
+}
+
+.delete-button {
+  background-color: #dc2626;
 }
 
 .delete-button:hover {
   background-color: #b91c1c;
+}
+
+.edit-button {
+  background-color: #69d100;
+}
+
+.edit-button:hover {
+  background-color: #59b300;
 }
 
 @media (max-width: 500px) {
